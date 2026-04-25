@@ -32,7 +32,10 @@ export const getOrCreateDM = async (req, res) => {
     const other = req.params.userId;
     let chat = await Chat.findOne({
       isGroup: false,
-      participants: { $all: [me, other], $size: 2 },
+      $and: [
+        { participants: { $all: [me, other] } },
+        { participants: { $size: 2 } },
+      ],
     });
     if (!chat) {
       chat = await Chat.create({ participants: [me, other], isGroup: false });

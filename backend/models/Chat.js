@@ -5,7 +5,7 @@ const chatSchema = new mongoose.Schema({
   participants: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
   isGroup: { type: Boolean, default: false },
   groupName: { type: String, default: null },
-  inviteCode: { type: String, default: null, unique: true, sparse: true },
+  inviteCode: { type: String, unique: true, sparse: true },
   lastMessage: { type: mongoose.Schema.Types.ObjectId, ref: "Message", default: null },
   updatedAt: { type: Date, default: Date.now },
 }, { timestamps: true });
